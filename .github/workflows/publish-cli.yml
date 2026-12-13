@@ -1,0 +1,29 @@
+# Publishes revoria-cli to npm with provenance.
+# DISABLED until npm trusted publishing is configured for this repository:
+# set the repository variable NPM_PUBLISH_ENABLED to "true" (Settings > Secrets and variables > Actions > Variables).
+name: Publish revoria-cli
+on:
+  push:
+    tags: ['cli-v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: ${{ vars.NPM_PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check release tag
+        run: test "$GITHUB_REF_NAME" = "cli-v$(node bin/revoria.mjs --version)"
+      - run: npm pack --dry-run
+      - run: npm publish --provenance --access public

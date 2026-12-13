@@ -1,0 +1,11 @@
+{
+  "name": "revoria",
+  "version": "0.1.0",
+  "description": "Official Revoria connector: publish, schedule and manage your Revoria account (social media, media, analytics, websites, ads) from Gemini CLI.",
+  "mcpServers": {
+    "revoria": {
+      "httpUrl": "https://app.revoria.cloud/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

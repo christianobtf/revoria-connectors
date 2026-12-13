@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "revoria": {
+      "type": "http",
+      "url": "https://app.revoria.cloud/mcp"
+    }
+  }
+}

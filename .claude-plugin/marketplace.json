@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "revoria",
+  "owner": {
+    "name": "Christiano BTF (Revoria)",
+    "url": "https://github.com/christianobtf/revoria-connectors"
+  },
+  "metadata": {
+    "description": "Official Revoria connector for Claude Code: publish, schedule and manage your social media, media library and analytics from Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "revoria",
+      "source": "./plugins/revoria",
+      "description": "Remote Revoria MCP server (OAuth 2.1, permissions chosen by the user).",
+      "version": "0.1.0",
+      "category": "productivity",
+      "homepage": "https://revoria.cloud",
+      "repository": "https://github.com/christianobtf/revoria-connectors",
+      "license": "MIT",
+      "keywords": [
+        "revoria",
+        "social-media",
+        "mcp",
+        "marketing"
+      ]
+    }
+  ]
+}

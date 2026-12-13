@@ -1,0 +1,100 @@
+{
+  "name": "Video received → publish at the recommended time",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "revoria-1",
+      "name": "Video received",
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "c41e8b6a-f1d0-4297-9c4a-756feef74334",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "revoria-video",
+        "options": {
+          "binaryData": true,
+          "binaryPropertyName": "video"
+        }
+      }
+    },
+    {
+      "id": "revoria-2",
+      "name": "Upload video",
+      "position": [
+        280,
+        0
+      ],
+      "type": "n8n-nodes-revoria.revoria",
+      "typeVersion": 1,
+      "credentials": {
+        "revoriaApi": {
+          "name": "Revoria API"
+        }
+      },
+      "parameters": {
+        "resource": "media",
+        "operation": "upload",
+        "binaryPropertyName": "video",
+        "brand": "Your brand",
+        "tags": "video,n8n"
+      }
+    },
+    {
+      "id": "revoria-3",
+      "name": "Publish at best time",
+      "position": [
+        560,
+        0
+      ],
+      "type": "n8n-nodes-revoria.revoria",
+      "typeVersion": 1,
+      "credentials": {
+        "revoriaApi": {
+          "name": "Revoria API"
+        }
+      },
+      "parameters": {
+        "resource": "post",
+        "operation": "create",
+        "text": "Our latest video",
+        "accounts": [
+          "REPLACE_ACCOUNT_ID"
+        ],
+        "mode": "bestTime",
+        "mediaId": "={{ $json.media.id }}",
+        "mediaPath": "={{ $json.media.path }}"
+      }
+    }
+  ],
+  "connections": {
+    "Video received": {
+      "main": [
+        [
+          {
+            "node": "Upload video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload video": {
+      "main": [
+        [
+          {
+            "node": "Publish at best time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

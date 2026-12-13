@@ -1,0 +1,21 @@
+{
+  "name": "revoria",
+  "version": "0.1.0",
+  "description": "Official Revoria connector: publish, schedule and manage your Revoria account (social media posts, media library, analytics, websites, ads, shop, contacts) from Claude Code, with the permissions you choose on the Revoria authorization page.",
+  "author": {
+    "name": "Christiano BTF",
+    "url": "https://github.com/christianobtf/revoria-connectors"
+  },
+  "homepage": "https://revoria.cloud",
+  "repository": "https://github.com/christianobtf/revoria-connectors",
+  "license": "MIT",
+  "keywords": [
+    "revoria",
+    "social-media",
+    "mcp",
+    "marketing",
+    "scheduling"
+  ],
+  "privacyPolicyUrl": "https://revoria.cloud/politique-de-confidentialite/",
+  "termsOfServiceUrl": "https://revoria.cloud/conditions-utilisation"
+}

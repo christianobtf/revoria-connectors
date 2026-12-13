@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-revoria",
+  "version": "0.1.0",
+  "description": "Manage Revoria media, posts and event subscriptions in n8n",
+  "license": "MIT",
+  "homepage": "https://github.com/christianobtf/revoria-connectors/tree/main/n8n-nodes-revoria#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/christianobtf/revoria-connectors.git",
+    "directory": "n8n-nodes-revoria"
+  },
+  "author": {
+    "name": "Christiano BTF",
+    "url": "https://github.com/christianobtf/revoria-connectors"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "revoria"
+  ],
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/RevoriaApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Revoria/Revoria.node.js",
+      "dist/nodes/RevoriaTrigger/RevoriaTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^0.16.0",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.39.0",
+    "prettier": "^3.6.2",
+    "release-it": "^19.0.4",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/christianobtf/revoria-connectors/issues"
+  }
+}

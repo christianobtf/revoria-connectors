@@ -1,0 +1,71 @@
+[README](../README.md)
+
+## English
+
+**The CLI and public API v1 will be available with Revoria 4.13. Neither is in production yet. The `revoria-cli` package is not yet on npm.**
+
+### Installation
+
+Use Node.js 18 or later. Once the package is published, install the `revoria` command.
+
+```sh
+npm i -g revoria-cli
+```
+
+### Sign in
+
+Create a personal key in Revoria under **My space → Preferences → n8n and command line**. Select only the permissions you need. Supply the key through `REVORIA_TOKEN`. Run `revoria login` to verify and save it locally in plain text. Check the account with `revoria whoami`.
+
+### Upload and post
+
+Replace the sample paths and account IDs with your own. `revoria upload` adds a file to the media library. `revoria post` creates a draft by default.
+
+```sh
+revoria upload photo.png --brand B --tags summer,travel --hashtags sun,sea --note "June"
+revoria post --media m:/photo.png --accounts a --text-file caption.txt --at recommended
+```
+
+Use `--at recommended` for the next recommended slot, `--at now` to publish immediately or `--at` followed by an ISO date and time to schedule a post.
+
+### AI agents
+
+Pass `REVORIA_TOKEN` through the process environment. Keep it out of prompts and logs. Use `revoria accounts --json` for compact JSON output.
+
+[CLI reference](../cli/README.md)
+
+[Support](https://github.com/christianobtf/revoria-connectors/issues)
+
+## Français
+
+**La CLI et l’API publique v1 seront disponibles avec Revoria 4.13. Elles ne sont pas encore en production. Le paquet `revoria-cli` n’est pas encore publié sur npm.**
+
+### Installation
+
+Utilisez Node.js 18 ou une version ultérieure. Après publication du paquet, installez la commande `revoria`.
+
+```sh
+npm i -g revoria-cli
+```
+
+### Connexion
+
+Créez une clé personnelle dans Revoria sous **Mon espace → Préférences → n8n et ligne de commande**. Limitez les droits au nécessaire. Fournissez la clé via `REVORIA_TOKEN`. Exécutez `revoria login` pour la vérifier et l’enregistrer en clair sur votre appareil. Vérifiez le compte avec `revoria whoami`.
+
+### Envoyer et publier
+
+Remplacez les chemins et identifiants de compte par les vôtres. `revoria upload` ajoute un fichier à la médiathèque. Par défaut, `revoria post` crée un brouillon.
+
+```sh
+revoria upload photo.png --brand B --tags summer,travel --hashtags sun,sea --note "June"
+revoria post --media m:/photo.png --accounts a --text-file caption.txt --at recommended
+```
+
+Utilisez `--at recommended` pour le prochain horaire recommandé, `--at now` pour publier immédiatement ou `--at` suivi d’une date et d’une heure au format ISO pour programmer la publication.
+
+### Agents IA
+
+Transmettez `REVORIA_TOKEN` via l’environnement du processus. Évitez les clés dans les demandes et les journaux. Utilisez `revoria accounts --json` pour obtenir du JSON compact.
+
+[Guide de la CLI](../cli/README.md)
+
+[Assistance](https://github.com/christianobtf/revoria-connectors/issues)
