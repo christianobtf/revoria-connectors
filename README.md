@@ -45,7 +45,7 @@ time.
 | File uploads over MCP (`upload_media`, `create_upload_link`) | Available with Revoria 4.13 |
 | Public API v1 | Available with Revoria 4.13 |
 | n8n node (`n8n-nodes-revoria`) | Available with Revoria 4.13 (not on npm yet) |
-| Command line (`revoria-cli`) | Available with Revoria 4.13 (not on npm yet) |
+| Command line (`revoria-cli`) | Available with Revoria 4.13 (installable from the GitHub release, not on npm yet) |
 
 Revoria 4.13 is not in production yet. This page will be updated when it is.
 
@@ -62,7 +62,7 @@ Revoria 4.13 is not in production yet. This page will be updated when it is.
 | **Claude.ai** / Claude Desktop | Settings › Connectors › Add custom connector › `https://app.revoria.cloud/mcp` | [docs/claude-ai.md](docs/claude-ai.md) |
 | **ChatGPT** | Settings › Apps › Advanced settings › Create › `https://app.revoria.cloud/mcp` (OAuth) | [docs/chatgpt.md](docs/chatgpt.md) |
 | **n8n** (4.13) | Settings › Community Nodes › Install › `n8n-nodes-revoria` | [docs/n8n.md](docs/n8n.md) |
-| **CLI** (4.13) | `npm i -g revoria-cli` (coming soon) | [docs/cli.md](docs/cli.md) |
+| **CLI** (4.13) | `npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz` (on npm soon: `npm i -g revoria-cli`) | [docs/cli.md](docs/cli.md) |
 
 GitHub may not open `cursor://` and `vscode:` links directly. If a button does nothing, copy the link into your browser
 address bar or use the manual setup in the guide.

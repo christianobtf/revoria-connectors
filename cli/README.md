@@ -4,7 +4,7 @@
 
 ## Install and sign in
 
-Requires Node.js 18 or newer. After publication, run `npm install -g revoria-cli` or try `npx revoria-cli help`.
+Requires Node.js 18 or newer. Install from the GitHub release: `npm install -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz`. Once on npm: `npm install -g revoria-cli` or `npx revoria-cli help`.
 
 In Revoria, open **My space → Preferences → n8n and command line** (Mon espace → Préférences → n8n et ligne de commande). Create a personal token with only the scopes you need. Supply it through your secret manager as `REVORIA_TOKEN`. Run `revoria login` to verify it with `GET /me` and save it locally. Without an environment token or `--token`, login reads one line from stdin. Prefer a pipe from a password manager because a terminal may echo input.
 

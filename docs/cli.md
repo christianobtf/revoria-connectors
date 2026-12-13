@@ -6,11 +6,13 @@
 
 ### Installation
 
-Use Node.js 18 or later. Once the package is published, install the `revoria` command.
+Use Node.js 18 or later. Install the `revoria` command from the GitHub release:
 
 ```sh
-npm i -g revoria-cli
+npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz
 ```
+
+Once the package is on npm (soon): `npm i -g revoria-cli`.
 
 ### Sign in
 
@@ -41,11 +43,13 @@ Pass `REVORIA_TOKEN` through the process environment. Keep it out of prompts and
 
 ### Installation
 
-Utilisez Node.js 18 ou une version ultérieure. Après publication du paquet, installez la commande `revoria`.
+Utilisez Node.js 18 ou une version ultérieure. Installez la commande `revoria` depuis la release GitHub :
 
 ```sh
-npm i -g revoria-cli
+npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz
 ```
+
+Quand le paquet sera sur npm (bientôt) : `npm i -g revoria-cli`.
 
 ### Connexion
 

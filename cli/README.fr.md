@@ -4,7 +4,7 @@
 
 ## Installation et connexion
 
-Node.js 18 ou plus récent est nécessaire. Après publication, utilisez `npm install -g revoria-cli` ou essayez `npx revoria-cli help`.
+Node.js 18 ou plus récent est nécessaire. Installation depuis la release GitHub : `npm install -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz`. Une fois sur npm : `npm install -g revoria-cli` ou `npx revoria-cli help`.
 
 Dans Revoria, ouvrez **Mon espace → Préférences → n8n et ligne de commande**. Créez un jeton personnel avec les seules portées nécessaires. Fournissez-le via votre gestionnaire de secrets dans `REVORIA_TOKEN`. Lancez `revoria login` pour le vérifier avec `GET /me` et l’enregistrer. Sans variable de jeton ni option `--token`, la commande lit une ligne sur l’entrée standard. Préférez un flux provenant du gestionnaire de mots de passe, car le terminal peut afficher la saisie.
 
