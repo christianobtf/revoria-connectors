@@ -4,7 +4,7 @@
 
 ## Installation et connexion
 
-Node.js 18 ou plus récent est nécessaire. Installation depuis la release GitHub : `npm install -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz`. Une fois sur npm : `npm install -g revoria-cli` ou `npx revoria-cli help`.
+Node.js 18 ou plus récent est nécessaire. Installation depuis la release GitHub : `npm install -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.2.0/revoria-cli-0.2.0.tgz`. Une fois sur npm : `npm install -g revoria-cli` ou `npx revoria-cli help`.
 
 Dans Revoria, ouvrez **Mon espace → Préférences → n8n et ligne de commande**. Créez un jeton personnel avec les seules portées nécessaires. Fournissez-le via votre gestionnaire de secrets dans `REVORIA_TOKEN`. Lancez `revoria login` pour le vérifier avec `GET /me` et l’enregistrer. Sans variable de jeton ni option `--token`, la commande lit une ligne sur l’entrée standard. Préférez un flux provenant du gestionnaire de mots de passe, car le terminal peut afficher la saisie.
 
@@ -42,8 +42,16 @@ revoria webhooks events
 revoria webhooks list
 revoria webhooks add https://example.org/hooks --events post.published,post.failed
 revoria webhooks remove ID
+revoria sites
+revoria sites categories SITE
+revoria article --sites SITE1,SITE2 --title "Nouvelles de juin" --html-file article.html
+revoria article --sites SITE1 --title "Nouvelles de juin" --markdown-file article.md --status schedule --at 2027-06-01T09:00:00+02:00
+revoria page format
+revoria post --accounts a --text "Bonjour" --ai-generated
 revoria logout
 ```
+
+`sites`, `article` et `page` nécessitent Revoria 4.13.5 (un article est envoyé à 1 à 10 sites avec `post_article`, en brouillon par défaut, sans crédit Revoria) ; `--ai-generated` nécessite Revoria 4.13.3.
 
 Choisissez ACTION et ses arguments dans `revoria actions`. Les portées du jeton déterminent les actions disponibles. `webhooks add` affiche une seule fois le secret de signature : gardez-le pour vérifier l’en-tête `x-revoria-signature` des envois.
 

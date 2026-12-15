@@ -18,7 +18,16 @@ With custom permissions, any action that is immediately public, destructive or p
 
 With full access, only the AI client’s confirmation applies. Tools carry the `destructiveHint` annotation.
 
-The assistant generates images itself first when possible. `generate_image` uses your Revoria AI credits.
+The assistant generates images and videos itself first. Revoria's generation (`generate_image`, `start_video`…) runs only
+with `use_revoria_generation: true`, when you explicitly ask for it or when the assistant cannot create the file, and
+uses your Revoria AI credits.
+
+### Your rights (from Revoria 4.13.5)
+
+A connection (MCP, API key, n8n, CLI) never does more than your own account: plan, team role and scope, and enabled
+features are checked again on every call, so a right removed from your account is removed from existing connections.
+The `admin_*` platform administration tools exist only for the Revoria platform administrator, require confirmation
+for every change, are logged, and never return secret keys.
 
 ### Revocation and activity
 
@@ -56,7 +65,17 @@ Avec des droits personnalisés, toute action publique immédiate, destructrice o
 
 Avec l’accès complet, seule la confirmation du client IA s’applique. Les outils portent l’annotation `destructiveHint`.
 
-L’assistant génère d’abord les images lui-même si possible. `generate_image` consomme vos crédits IA Revoria.
+L’assistant génère d’abord lui-même les images et les vidéos. La génération de Revoria (`generate_image`,
+`start_video`…) ne s’exécute qu’avec `use_revoria_generation: true`, quand vous la demandez expressément ou quand
+l’assistant ne peut pas créer le fichier, et consomme vos crédits IA Revoria.
+
+### Vos droits (à partir de Revoria 4.13.5)
+
+Une connexion (MCP, clé d’API, n8n, CLI) ne fait jamais plus que votre propre compte : offre, rôle et périmètre
+d’équipe et fonctionnalités activées sont revérifiés à chaque appel ; un droit retiré au compte l’est aussi des
+connexions existantes. Les outils d’administration de la plateforme `admin_*` n’existent que pour l’administrateur
+de la plateforme Revoria, demandent une confirmation pour chaque modification, sont journalisés et ne renvoient
+jamais de clé secrète.
 
 ### Révocation et activité
 

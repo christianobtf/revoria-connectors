@@ -2,10 +2,13 @@
 
 # Directory submissions — checklist / Soumissions aux annuaires — liste
 
-Nothing has been submitted yet. Submissions happen **after Revoria 4.13 is in production** (the OAuth MCP server, file
-uploads, API v1, n8n node and CLI must be live).
+Nothing has been submitted yet. Revoria 4.13 is in production (OAuth MCP server, file uploads, API v1). The ChatGPT
+OAuth fix needs Revoria 4.13.4, and blog articles (`post_article`), permissions aligned with the account's rights and
+the administrator-only tools need Revoria 4.13.5: submit once 4.13.5 is live.
 
-Rien n'est soumis à ce jour. Les soumissions se font **après la mise en production de Revoria 4.13**.
+Rien n'est soumis à ce jour. Revoria 4.13 est en production. La correction OAuth pour ChatGPT demande Revoria 4.13.4 ;
+les articles (`post_article`), les droits alignés sur ceux du compte et les outils réservés à l'administrateur
+demandent Revoria 4.13.5 : soumettre après sa mise en ligne.
 
 ## Common pieces / Pièces communes
 
@@ -32,6 +35,11 @@ To prepare before any submission / À préparer avant toute soumission :
    - "List my connected accounts and my posts scheduled this week." (read)
    - "Prepare an Instagram draft for Monday 9 am about our new collection." (drafts)
    - "What were my best posts last month?" (analytics)
+   - "Write a short blog article about our spring collection and send it as a draft to my site." → `list_sites`,
+     `list_site_categories`, then `post_article` with `status: "draft"`; the answer gives the result for each site
+     (Revoria 4.13.5).
+   - "Create an image for this post and schedule it on Instagram with the AI-generated label." → the AI creates the
+     image, `upload_media`, then `post_media` with `ai_generated: true`; no Revoria credits are used.
    - "Delete tomorrow's Facebook post." → the tool asks for confirmation first.
 4. Test every tool with MCP Inspector and as a custom connector in each client, on the production server.
 
@@ -63,6 +71,10 @@ To prepare before any submission / À préparer avant toute soumission :
    projects cannot submit MCP apps — check at submission time).
 3. Submit the app with the MCP URL, OAuth (DCR + PKCE), common pieces, screenshots, test prompts and the demo account.
 4. No embedded UI component is needed (tools only).
+5. The app package (manifest, MCP OAuth settings, review test cases including an article) is in
+   [`chatgpt-plugin/`](../chatgpt-plugin). It contains no secret: the demo account credentials are given to OpenAI
+   only in the submission form.
+6. Domain verification: Revoria serves `/.well-known/openai-apps-challenge` from a console setting (Revoria 4.13.5).
 
 ## 4. Gemini CLI — extensions gallery
 

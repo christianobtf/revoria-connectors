@@ -4,7 +4,7 @@
 
 ## Install and sign in
 
-Requires Node.js 18 or newer. Install from the GitHub release: `npm install -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz`. Once on npm: `npm install -g revoria-cli` or `npx revoria-cli help`.
+Requires Node.js 18 or newer. Install from the GitHub release: `npm install -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.2.0/revoria-cli-0.2.0.tgz`. Once on npm: `npm install -g revoria-cli` or `npx revoria-cli help`.
 
 In Revoria, open **My space → Preferences → n8n and command line** (Mon espace → Préférences → n8n et ligne de commande). Create a personal token with only the scopes you need. Supply it through your secret manager as `REVORIA_TOKEN`. Run `revoria login` to verify it with `GET /me` and save it locally. Without an environment token or `--token`, login reads one line from stdin. Prefer a pipe from a password manager because a terminal may echo input.
 
@@ -42,10 +42,16 @@ revoria webhooks events
 revoria webhooks list
 revoria webhooks add https://example.org/hooks --events post.published,post.failed
 revoria webhooks remove ID
+revoria sites
+revoria sites categories SITE
+revoria article --sites SITE1,SITE2 --title "June news" --html-file article.html
+revoria article --sites SITE1 --title "June news" --markdown-file article.md --status schedule --at 2027-06-01T09:00:00+02:00
+revoria page format
+revoria post --accounts a --text "Hello" --ai-generated
 revoria logout
 ```
 
-Choose ACTION and its arguments from `revoria actions`. The token determines which actions are available. `webhooks add` prints the signing secret once: store it to verify the `x-revoria-signature` header of deliveries.
+`sites`, `article` and `page` need Revoria 4.13.5 (articles are sent to 1 to 10 sites with `post_article`, drafts by default, no Revoria credits); `--ai-generated` needs Revoria 4.13.3. Choose ACTION and its arguments from `revoria actions`. The token determines which actions are available. `webhooks add` prints the signing secret once: store it to verify the `x-revoria-signature` header of deliveries.
 
 ## Use with AI coding agents
 

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "revoria": {
+      "type": "http",
+      "url": "https://app.revoria.cloud/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.revoria.cloud/mcp/oauth/authorize",
+            "tokenUrl": "https://app.revoria.cloud/mcp/oauth/token",
+            "registrationUrl": "https://app.revoria.cloud/mcp/oauth/register",
+            "resource": "https://app.revoria.cloud/mcp",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

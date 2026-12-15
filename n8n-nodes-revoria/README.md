@@ -16,7 +16,9 @@ Each input item produces one response item. List responses retain their arrays.
 | Resource | Operations |
 | --- | --- |
 | Media | Upload binary data (default field `data`), upload from URL, get upload URL, list, add tags |
-| Post | Create a draft, schedule for a date or the best time, publish now, list, delete by group ID |
+| Post | Create a draft, schedule for a date or the best time, publish now (option AI-Generated Content), list, delete by group ID |
+| Article | List sites, list site categories, post one article to 1 to 10 sites (`post_article`, from Revoria 4.13.5) |
+| Page | Get the page format, create or update a page (drafts by default, Revoria 4.13.3) |
 | Account, Brand | List accounts or brands |
 | Statistics | Get 7, 30 or 90 days of statistics or recommended times |
 | Ad | Create a paused campaign from media |

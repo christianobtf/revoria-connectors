@@ -2,14 +2,14 @@
 
 ## English
 
-**The CLI and public API v1 will be available with Revoria 4.13. Neither is in production yet. The `revoria-cli` package is not yet on npm.**
+**The CLI and public API v1 are available with Revoria 4.13. The `revoria-cli` package is not yet on npm: install it from the GitHub release.**
 
 ### Installation
 
 Use Node.js 18 or later. Install the `revoria` command from the GitHub release:
 
 ```sh
-npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz
+npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.2.0/revoria-cli-0.2.0.tgz
 ```
 
 Once the package is on npm (soon): `npm i -g revoria-cli`.
@@ -29,6 +29,21 @@ revoria post --media m:/photo.png --accounts a --text-file caption.txt --at reco
 
 Use `--at recommended` for the next recommended slot, `--at now` to publish immediately or `--at` followed by an ISO date and time to schedule a post.
 
+### Articles and pages (from Revoria 4.13.5)
+
+```sh
+revoria sites
+revoria sites categories SITE
+revoria article --sites SITE1,SITE2 --title "June news" --html-file article.html
+revoria article --sites SITE1 --title "June news" --markdown-file article.md --status schedule --at 2027-06-01T09:00:00+02:00
+revoria page format
+revoria post --accounts a --text "Hello" --ai-generated
+```
+
+`revoria article` sends one article to 1 to 10 sites with `post_article` (draft by default, `--status publish` to publish
+immediately). It costs no Revoria credits; your plan's article quota applies. `--ai-generated` (Revoria 4.13.3) adds the
+AI-generated label. Use `revoria run create_page --args-file page.json` to create a page described by `revoria page format`.
+
 ### AI agents
 
 Pass `REVORIA_TOKEN` through the process environment. Keep it out of prompts and logs. Use `revoria accounts --json` for compact JSON output.
@@ -39,14 +54,14 @@ Pass `REVORIA_TOKEN` through the process environment. Keep it out of prompts and
 
 ## Français
 
-**La CLI et l’API publique v1 seront disponibles avec Revoria 4.13. Elles ne sont pas encore en production. Le paquet `revoria-cli` n’est pas encore publié sur npm.**
+**La CLI et l’API publique v1 sont disponibles avec Revoria 4.13. Le paquet `revoria-cli` n’est pas encore publié sur npm : installez-le depuis la release GitHub.**
 
 ### Installation
 
 Utilisez Node.js 18 ou une version ultérieure. Installez la commande `revoria` depuis la release GitHub :
 
 ```sh
-npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz
+npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.2.0/revoria-cli-0.2.0.tgz
 ```
 
 Quand le paquet sera sur npm (bientôt) : `npm i -g revoria-cli`.
@@ -65,6 +80,22 @@ revoria post --media m:/photo.png --accounts a --text-file caption.txt --at reco
 ```
 
 Utilisez `--at recommended` pour le prochain horaire recommandé, `--at now` pour publier immédiatement ou `--at` suivi d’une date et d’une heure au format ISO pour programmer la publication.
+
+### Articles et pages (à partir de Revoria 4.13.5)
+
+```sh
+revoria sites
+revoria sites categories SITE
+revoria article --sites SITE1,SITE2 --title "Nouvelles de juin" --html-file article.html
+revoria article --sites SITE1 --title "Nouvelles de juin" --markdown-file article.md --status schedule --at 2027-06-01T09:00:00+02:00
+revoria page format
+revoria post --accounts a --text "Bonjour" --ai-generated
+```
+
+`revoria article` envoie un article à 1 à 10 sites avec `post_article` (brouillon par défaut, `--status publish` pour
+publier tout de suite). Aucun crédit Revoria n’est consommé ; le quota d’articles de votre offre s’applique.
+`--ai-generated` (Revoria 4.13.3) ajoute la mention « contenu généré par l’IA ». Utilisez
+`revoria run create_page --args-file page.json` pour créer une page décrite par `revoria page format`.
 
 ### Agents IA
 

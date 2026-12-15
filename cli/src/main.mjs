@@ -8,7 +8,10 @@ const usage = {
   logout: 'logout',
   whoami: 'whoami',
   upload: 'upload <file|https-url> [--brand X] [--tags a,b] [--hashtags x,y] [--note TEXT]',
-  post: 'post [file] [--media id:path] --accounts id1,id2 [--text TEXT|--text-file FILE] [--at ISO|recommended|now] [--draft] [--title TEXT]',
+  post: 'post [file] [--media id:path] --accounts id1,id2 [--text TEXT|--text-file FILE] [--at ISO|recommended|now] [--draft] [--title TEXT] [--ai-generated]',
+  sites: 'sites\n  sites categories <siteId>',
+  article: 'article --sites id1,id2 --title TEXT --html-file FILE|--markdown-file FILE [--status draft|publish|schedule] [--at ISO] [--excerpt TEXT]',
+  page: 'page format',
   media: 'media list [--query TEXT] [--tag TAG] [--type image|video] [--limit N]',
   posts: 'posts list [--from ISO] [--to ISO] [--state all|scheduled|draft|published]\n  posts delete <group>',
   accounts: 'accounts',
@@ -24,7 +27,7 @@ const usage = {
 const globals = '--token TOKEN --base-url URL --json --lang fr|en --help --version'
 const flags = text => [...text.matchAll(/--([\w-]+)/g)].map(m => m[1])
 const options = Object.fromEntries(flags(globals + ' ' + Object.values(usage).join(' '))
-  .map(key => [key, { type: ['draft', 'json', 'help', 'version'].includes(key) ? 'boolean' : 'string' }]))
+  .map(key => [key, { type: ['draft', 'json', 'help', 'version', 'ai-generated'].includes(key) ? 'boolean' : 'string' }]))
 
 function check(ok, message) {
   if (!ok) throw new Error(message)
@@ -37,8 +40,8 @@ function help(command, fr) {
     ? 'Utilisation : revoria <commande> [options]\nOptions globales : '
     : 'Usage: revoria <command> [options]\nGlobal options: '
   const note = fr
-    ? 'Connexion par entrée standard sans --token. Publication en brouillon par défaut. --json renvoie du JSON compact.'
-    : 'Login reads stdin without --token. Posts default to drafts. --json returns compact JSON.'
+    ? 'Connexion par entrée standard sans --token. Publications et articles en brouillon par défaut. --json renvoie du JSON compact.'
+    : 'Login reads stdin without --token. Posts and articles default to drafts. --json returns compact JSON.'
   const body = lines.join('\n  ')
   return intro + globals + '\n  ' + (fr ? body.replace('<file|', '<fichier|').replace('[file]', '[fichier]')
     .replaceAll('FILE', 'FICHIER').replaceAll('TEXT', 'TEXTE')
@@ -75,7 +78,9 @@ async function dispatch(api, cmd, args, o) {
     return o[key]
   }
   const pick = (...keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]))
-  if (!['upload', 'post', 'media', 'posts', 'actions', 'run', 'webhooks'].includes(cmd)) valid(!args.length)
+  if (!['upload', 'post', 'media', 'posts', 'actions', 'run', 'webhooks', 'sites', 'page'].includes(cmd)) {
+    valid(!args.length)
+  }
   for (const k of ['count', 'limit']) {
     if (o[k] !== undefined) check(/^[1-9]\d*$/.test(o[k]), 'Invalid --' + k)
   }
@@ -97,6 +102,7 @@ async function dispatch(api, cmd, args, o) {
       valid(o.text === undefined || o['text-file'] === undefined)
       const text = o['text-file'] === undefined ? o.text ?? '' : readFileSync(o['text-file'], 'utf8')
       const body = { text, accounts: csv(need('accounts')), mode: 'draft', title: o.title }
+      if (o['ai-generated']) body.ai_generated = true
       if (o.at === 'now') body.mode = 'now'
       else if (o.at !== undefined) {
         body.mode = 'schedule'
@@ -113,6 +119,30 @@ async function dispatch(api, cmd, args, o) {
       }
       return api.createPost(body)
     }
+    case 'sites':
+      if (arg === 'categories') {
+        valid(args.length === 2)
+        return api.run('list_site_categories', { siteId: id })
+      }
+      valid(!args.length)
+      return api.run('list_sites', {})
+    case 'article': {
+      valid((o['html-file'] === undefined) !== (o['markdown-file'] === undefined))
+      const status = o.status ?? 'draft'
+      valid(['draft', 'publish', 'schedule'].includes(status) && (status === 'schedule') === (o.at !== undefined))
+      const body = { sites: csv(need('sites')).map(siteId => ({ siteId })), title: need('title'), status }
+      if (o['html-file'] !== undefined) body.html = readFileSync(o['html-file'], 'utf8')
+      else body.markdown = readFileSync(o['markdown-file'], 'utf8')
+      if (o.at !== undefined) {
+        check(/^\d{4}-\d\d-\d\dT/.test(o.at) && Number.isFinite(Date.parse(o.at)), 'Expected ISO date and time')
+        body.scheduledAt = o.at
+      }
+      if (o.excerpt !== undefined) body.excerpt = o.excerpt
+      return api.run('post_article', body)
+    }
+    case 'page':
+      valid(arg === 'format' && args.length === 1)
+      return api.run('page_format', {})
     case 'media':
       valid(arg === 'list' && args.length === 1 && [undefined, 'image', 'video'].includes(o.type))
       return api.media(pick('query', 'tag', 'type', 'limit'))

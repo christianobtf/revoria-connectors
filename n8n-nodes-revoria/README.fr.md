@@ -16,7 +16,9 @@ Chaque élément entrant produit un élément contenant la réponse complète. L
 | Ressource | Opérations |
 | --- | --- |
 | Media | Envoyer un fichier binaire (champ `data` par défaut), importer une URL, obtenir une URL d’envoi, lister, ajouter des étiquettes |
-| Post | Créer un brouillon, programmer à une date ou au meilleur horaire, publier immédiatement, lister, supprimer par identifiant de groupe |
+| Post | Créer un brouillon, programmer à une date ou au meilleur horaire, publier immédiatement (option AI-Generated Content), lister, supprimer par identifiant de groupe |
+| Article | Lister les sites et leurs catégories, envoyer un article à 1 à 10 sites (`post_article`, à partir de Revoria 4.13.5) |
+| Page | Obtenir le format des pages, créer ou modifier une page (brouillon par défaut, Revoria 4.13.3) |
 | Account, Brand | Lister les comptes ou les marques |
 | Statistics | Obtenir les statistiques sur 7, 30 ou 90 jours ou les horaires recommandés |
 | Ad | Créer une campagne en pause à partir d’un média |

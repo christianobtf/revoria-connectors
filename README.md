@@ -42,12 +42,12 @@ time.
 | Feature | Status |
 |---|---|
 | MCP connection (read your accounts, publish, schedule) | **Available now** |
-| File uploads over MCP (`upload_media`, `create_upload_link`) | Available with Revoria 4.13 |
-| Public API v1 | Available with Revoria 4.13 |
-| n8n node (`n8n-nodes-revoria`) | Available with Revoria 4.13 (not on npm yet) |
-| Command line (`revoria-cli`) | Available with Revoria 4.13 (installable from the GitHub release, not on npm yet) |
-
-Revoria 4.13 is not in production yet. This page will be updated when it is.
+| File uploads over MCP (`upload_media`, `create_upload_link`) | Available (Revoria 4.13) |
+| Public API v1 | Available (Revoria 4.13) |
+| n8n node (`n8n-nodes-revoria`) | Available (Revoria 4.13), not on npm yet |
+| Command line (`revoria-cli`) | Available (Revoria 4.13), installable from the GitHub release, not on npm yet |
+| AI generates media first (`use_revoria_generation`), AI-generated label (`ai_generated`), pages (`create_page`) | Revoria 4.13.2 and 4.13.3 |
+| Blog articles on several sites (`post_article`), permissions that follow your account's rights, platform administration for the administrator only | From Revoria 4.13.5 (not in production yet) |
 
 ## Install
 
@@ -62,7 +62,7 @@ Revoria 4.13 is not in production yet. This page will be updated when it is.
 | **Claude.ai** / Claude Desktop | Settings › Connectors › Add custom connector › `https://app.revoria.cloud/mcp` | [docs/claude-ai.md](docs/claude-ai.md) |
 | **ChatGPT** | Settings › Apps › Advanced settings › Create › `https://app.revoria.cloud/mcp` (OAuth) | [docs/chatgpt.md](docs/chatgpt.md) |
 | **n8n** (4.13) | Settings › Community Nodes › Install › `n8n-nodes-revoria` | [docs/n8n.md](docs/n8n.md) |
-| **CLI** (4.13) | `npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.1.0/revoria-cli-0.1.0.tgz` (on npm soon: `npm i -g revoria-cli`) | [docs/cli.md](docs/cli.md) |
+| **CLI** (4.13) | `npm i -g https://github.com/christianobtf/revoria-connectors/releases/download/v0.2.0/revoria-cli-0.2.0.tgz` (on npm soon: `npm i -g revoria-cli`) | [docs/cli.md](docs/cli.md) |
 
 GitHub may not open `cursor://` and `vscode:` links directly. If a button does nothing, copy the link into your browser
 address bar or use the manual setup in the guide.
@@ -87,9 +87,16 @@ With the permissions you grant, the AI can use the same actions as the Revoria a
 - **Read analytics** and the best times to post.
 - **Use your brand context**: tone, audience, colors, accounts of each brand (`get_brand_context`).
 - **Prepare drafts**, manage the media library, websites and blog articles.
+- **Send a blog article to 1 to 10 sites in one call** (`post_article`, from Revoria 4.13.5), as a draft, published or
+  scheduled, with no Revoria credits.
+- **Create pages** (`page_format`, `create_page`, `update_page`): drafts by default, published after your approval.
+- **Add the AI-generated label** (`ai_generated: true`): the network's own setting when its API allows it, otherwise a
+  mention in the caption.
 - **Reply** to comments and messages.
 - **Manage ads, shop and contacts**, if you allow it.
-- **Create images**: the AI generates them itself when it can; `generate_image` uses your Revoria AI credits.
+- **Create images and videos**: the AI generates them itself and sends them with `upload_media`. Revoria's generation
+  (`generate_image`, `start_video`…) runs only with `use_revoria_generation: true`, when you ask for it or the AI
+  cannot do it, and uses your Revoria AI credits.
 
 Example, from Claude Code, Codex or Gemini CLI:
 
@@ -99,7 +106,10 @@ Example, from Claude Code, Codex or Gemini CLI:
 
 - **OAuth 2.1** with dynamic client registration and PKCE (S256). No password is ever shared with the AI.
 - **Your permissions**: read-only, drafts, publishing, media, analytics, ads, shop, contacts, account connections, brands,
-  websites, or full access. Read access is always included.
+  websites, or full access. Read access is always included. From Revoria 4.13.5, a connection never does more than
+  your own account (plan, team role, enabled features), checked on every call; available permissions are ticked by
+  default on the authorization page and unavailable ones are greyed out with the reason.
+- **Platform administration** (from Revoria 4.13.5): `admin_*` tools exist only for the Revoria platform administrator.
 - **Confirmation**: with custom permissions, any immediate public, destructive or paid action requires an explicit
   confirmation that the AI must ask you for first.
 - **Revocation**: change permissions or revoke a connection in Revoria › My space › Preferences › AI connections. The
@@ -122,9 +132,11 @@ public issue.
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code marketplace `revoria` |
 | [`plugins/revoria/`](plugins/revoria) | Claude Code plugin (remote MCP server) |
 | [`gemini-extension.json`](gemini-extension.json), [`GEMINI.md`](GEMINI.md) | Gemini CLI extension |
+| [`chatgpt-plugin/`](chatgpt-plugin) | ChatGPT app package (manifest, MCP OAuth settings, review test cases) |
 | [`n8n-nodes-revoria/`](n8n-nodes-revoria) | n8n community node (4.13) |
 | [`cli/`](cli) | `revoria` command line (4.13) |
 | [`docs/`](docs) | Guides per client, security, directory submission checklist |
+| [`CHANGELOG.md`](CHANGELOG.md) | Changes per version |
 | [`assets/`](assets) | Logo and banner |
 
 ## Support

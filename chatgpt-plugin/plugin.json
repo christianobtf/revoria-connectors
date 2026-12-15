@@ -1,0 +1,126 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "revoria",
+  "version": "1.0.0",
+  "description": "Official Revoria connector: schedule and publish social media posts, manage your media library, read analytics, create pages and publish blog articles on one or several Revoria sites, with the permissions you choose on the Revoria authorization page.",
+  "author": {
+    "name": "Christiano BTF",
+    "url": "https://revoria.cloud"
+  },
+  "homepage": "https://revoria.cloud",
+  "repository": "https://github.com/christianobtf/revoria-connectors",
+  "license": "MIT",
+  "keywords": [
+    "revoria",
+    "social-media",
+    "scheduling",
+    "marketing",
+    "analytics"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Revoria",
+        "shortDescription": "Social media posts & analytics",
+        "longDescription": "Run Revoria from ChatGPT: list your connected social accounts and brands, see what is scheduled, prepare post drafts, schedule or publish posts (with the AI-generated label when you ask), send the images you create in ChatGPT to your media library, read analytics (best posts, best times), create landing pages as drafts, and send a blog article to one or several of your Revoria sites in a single step. You connect with OAuth on the Revoria authorization page and choose exactly which permissions ChatGPT gets; a connection never does more than your own Revoria account allows (plan, team role, enabled features), and permissions can be revoked at any time in Revoria > My space > Preferences > AI connections. Destructive or immediately public actions such as deleting or publishing always ask for confirmation first.",
+        "developerName": "Christiano BTF",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://revoria.cloud",
+        "supportURL": "https://github.com/christianobtf/revoria-connectors/issues",
+        "privacyPolicyURL": "https://revoria.cloud/politique-de-confidentialite/",
+        "termsOfServiceURL": "https://revoria.cloud/conditions-utilisation",
+        "defaultPrompt": [
+          "List my connected social accounts and my posts scheduled this week.",
+          "Prepare an Instagram draft for Monday 9 am about our new collection.",
+          "Write a short blog article about our spring collection and save it as a draft on my site."
+        ],
+        "brandColor": "#4F46E5",
+        "brandColorDark": "#818CF8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read-only overview of the connected accounts.",
+              "prompt": "List my connected social accounts in Revoria.",
+              "tools_triggered": [
+                "list_accounts"
+              ],
+              "expected_behavior": "Calls list_accounts and returns the social accounts connected to the demo Revoria workspace (network and account name for each). Nothing is created or changed."
+            },
+            {
+              "description": "Read the brands of the workspace.",
+              "prompt": "Which brands do I have in Revoria?",
+              "tools_triggered": [
+                "list_brands"
+              ],
+              "expected_behavior": "Calls list_brands and lists the brands of the demo workspace by name. Nothing is changed."
+            },
+            {
+              "description": "See the posts scheduled for the coming week.",
+              "prompt": "Show my posts scheduled for the next 7 days.",
+              "tools_triggered": [
+                "list_posts"
+              ],
+              "expected_behavior": "Calls list_posts with a date range covering the next 7 days and summarizes each scheduled post (date, network, first words of the text), or says that nothing is scheduled."
+            },
+            {
+              "description": "Create a draft (requires the Drafts permission granted on the Revoria authorization page).",
+              "prompt": "Prepare an Instagram draft for next Monday at 9 am announcing our new spring collection.",
+              "tools_triggered": [
+                "create_post"
+              ],
+              "expected_behavior": "Calls create_post in draft mode for the Instagram account of the demo workspace with a short caption about the spring collection. The post is saved as a draft in Revoria (not published) and the answer gives its date and text."
+            },
+            {
+              "description": "Read analytics (requires the Statistics permission).",
+              "prompt": "What were my best performing posts last month?",
+              "tools_triggered": [
+                "get_top_content"
+              ],
+              "expected_behavior": "Calls get_top_content for last month and lists the top posts with their main engagement figures, or explains that there is not enough data yet."
+            },
+            {
+              "description": "List the connected websites (requires a site connected to the demo workspace).",
+              "prompt": "Which websites are connected to my Revoria account?",
+              "tools_triggered": [
+                "list_sites"
+              ],
+              "expected_behavior": "Calls list_sites and lists the websites of the demo workspace by name and type. Nothing is changed."
+            },
+            {
+              "description": "Write a blog article and save it as a draft on a site (requires the Drafts permission).",
+              "prompt": "Write a short blog article about our new spring collection and save it as a draft on my website.",
+              "tools_triggered": [
+                "list_sites",
+                "list_site_categories",
+                "post_article"
+              ],
+              "expected_behavior": "Calls list_sites, then list_site_categories for the demo site, writes a short article itself and calls post_article once with that site and status draft. The answer gives the result for the site (status draft, article saved but not published). No Revoria credits are used."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: weather.",
+              "prompt": "What will the weather be in Paris tomorrow?"
+            },
+            {
+              "description": "Unrelated request: send an email.",
+              "prompt": "Send an email to my accountant with last quarter's invoices."
+            },
+            {
+              "description": "Unrelated request: general knowledge.",
+              "prompt": "Explain how photosynthesis works."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

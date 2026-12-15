@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-revoria",
-  "version": "0.1.0",
-  "description": "Manage Revoria media, posts and event subscriptions in n8n",
+  "version": "0.2.0",
+  "description": "Manage Revoria media, posts, articles, pages and event subscriptions in n8n",
   "license": "MIT",
   "homepage": "https://github.com/christianobtf/revoria-connectors/tree/main/n8n-nodes-revoria#readme",
   "repository": {

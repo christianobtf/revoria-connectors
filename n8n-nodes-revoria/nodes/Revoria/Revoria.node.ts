@@ -10,9 +10,13 @@ const catalog: Record<string, [string, Record<string, string>]> = {
 	account: ['Account', { list: 'List' }],
 	ad: ['Ad', { createFromMedia: 'Create From Media' }],
 	anyAction: ['Any Action (Advanced)', { execute: 'Execute', list: 'List Actions' }],
+	article: ['Article', {
+		listSites: 'List Sites', listCategories: 'List Site Categories', post: 'Post to Sites',
+	}],
 	automation: ['Automation', { list: 'List', runWorkflow: 'Run Workflow', setState: 'Set State' }],
 	brand: ['Brand', { list: 'List' }],
 	contact: ['Contact', { create: 'Create', list: 'List', update: 'Update' }],
+	page: ['Page', { getFormat: 'Get Format', create: 'Create', update: 'Update' }],
 	media: ['Media', {
 		getUploadUrl: 'Get Upload URL', list: 'List', tag: 'Tag', upload: 'Upload',
 		uploadFromUrl: 'Upload From URL',
@@ -71,6 +75,17 @@ field('post', 'create', 'date', 'Date', {
 	displayOptions: { show: { resource: ['post'], operation: ['create'], mode: ['schedule'] } },
 });
 field('post', 'create', 'title', 'Title');
+field('post', 'create', 'aiGenerated', 'AI-Generated Content', {
+	type: 'boolean', default: false,
+	description: 'Whether to apply the network AI-generated content setting (or add the mention to the text)',
+});
+field('article', 'listCategories', 'siteId', 'Site ID', required);
+field('article', 'post', 'arguments', 'Article', {
+	...required, type: 'json',
+	default: '{ "sites": [{ "siteId": "" }], "title": "", "html": "", "status": "draft" }',
+	description: 'post_article arguments: sites[] (1 to 10), title, html or markdown, status draft|publish|schedule',
+});
+field('page', 'update', 'pageId', 'Page ID', required);
 for (const resource of ['post', 'ad']) {
 	const op = resource === 'post' ? 'create' : 'createFromMedia';
 	field(resource, op, 'mediaId', 'Media ID', { required: resource === 'ad' });
@@ -101,7 +116,7 @@ field('anyAction', 'execute', 'operationName', 'Action Name or ID', {
 	description: 'Choose from the list, or specify an ID using an expression',
 });
 for (const [resource, operations] of Object.entries({
-	contact: 'list create update', shop: 'run', anyAction: 'execute',
+	contact: 'list create update', shop: 'run', anyAction: 'execute', page: 'create update',
 })) {
 	field(resource, operations, 'arguments', 'Arguments', { type: 'json', default: '{}' });
 }
@@ -117,7 +132,7 @@ export class Revoria implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Revoria', name: 'revoria', icon: 'file:revoria.svg',
 		group: ['transform'], version: 1, subtitle: '={{$parameter["operation"]}}',
-		description: 'Manage Revoria media, posts, contacts and automations',
+		description: 'Manage Revoria media, posts, articles, pages, contacts and automations',
 		defaults: { name: 'Revoria' }, usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main], outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'revoriaApi', required: true }],

@@ -53,6 +53,7 @@ export function buildRequest(resource: string, operation: string, p: Params = {}
 				...pick('text', 'accounts', 'title'), mode: best ? 'schedule' : p.mode || 'draft',
 			};
 			if (best) body.bestTime = true;
+			if (p.aiGenerated === true) body.ai_generated = true;
 			if (p.mode === 'schedule') body.date = p.date;
 			if (p.mediaId || p.mediaPath) {
 				if (!p.mediaId || !p.mediaPath) throw new Error('Provide both media ID and path');
@@ -85,6 +86,18 @@ export function buildRequest(resource: string, operation: string, p: Params = {}
 		case 'shop.run':
 			return run(p.shopOperation === 'boutique_revoria' ? 'boutique_revoria' : 'boutique',
 				parseArguments(p.arguments));
+		case 'article.listSites':
+			return run('list_sites', {});
+		case 'article.listCategories':
+			return run('list_site_categories', pick('siteId'));
+		case 'article.post':
+			return run('post_article', parseArguments(p.arguments));
+		case 'page.getFormat':
+			return run('page_format', {});
+		case 'page.create':
+			return run('create_page', parseArguments(p.arguments));
+		case 'page.update':
+			return run('update_page', { ...parseArguments(p.arguments), pageId: p.pageId });
 		case 'automation.list':
 			return run('list_automations', {});
 		case 'automation.setState':
